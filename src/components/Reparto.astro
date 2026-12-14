@@ -1,0 +1,77 @@
+---
+import Icon from './Icon.astro';
+import { site } from '../data/site';
+interface Props { titulo?: 'h1' | 'h2' }
+const { titulo = 'h2' } = Astro.props;
+const H = titulo;
+const r = site.reparto;
+---
+<section class="rep" aria-labelledby="rep-titulo">
+  <div class="wrap">
+    <div class="rep-cab">
+      <H id="rep-titulo" class="rotulo" data-rotulo>{r.titular}</H>
+      <div class="rep-acciones">
+        <a class="llamar" href={site.telefonoHref}>
+          <small>Pide por teléfono</small>
+          <span>{site.telefono}</span>
+        </a>
+        <div class="botones">
+          <a class="btn btn-oscuro" href={site.glovo} target="_blank" rel="noopener"><Icon name="bag" />Pide con Glovo</a>
+          <a class="btn btn-borde" href={site.cartaPdf} target="_blank" rel="noopener"><Icon name="file" />Ver carta a domicilio</a>
+        </div>
+      </div>
+    </div>
+
+    <ul class="zonas">
+      {r.zonas.map((z) => (
+        <li>
+          <h3>{z.nombre}</h3>
+          <p class="minimo"><small>Pedido mínimo</small>{z.minimo}</p>
+          <p class="barrios">{z.barrios.slice(0, -1).join(', ')} y {z.barrios.at(-1)}.</p>
+        </li>
+      ))}
+    </ul>
+
+    {r.promo.activa && (
+      <p class="promo"><strong>{r.promo.texto}</strong> {r.promo.condiciones} {r.promo.validez}</p>
+    )}
+
+    <ul class="avisos">
+      <li>{r.cambio}</li>
+      <li>{r.precios}</li>
+      <li>Horario de pedidos: {site.horario.texto.toLowerCase()} {site.horario.excepcion}</li>
+    </ul>
+  </div>
+</section>
+
+<style>
+  .rep { background: var(--mostaza); color: var(--noche); padding: clamp(5rem, 10vw, 8rem) 0; position: relative; }
+  .rep::before { content: ''; position: absolute; inset: 0; background-image: var(--grano); opacity: 0.16; mix-blend-mode: multiply; pointer-events: none; }
+  .rep > .wrap { position: relative; }
+  .rep-cab { display: grid; grid-template-columns: 1.1fr 1fr; gap: 2rem 4rem; align-items: end; margin-bottom: 4rem; }
+  .rep-cab .rotulo { max-width: 10ch; }
+  .llamar { display: block; text-decoration: none; margin-bottom: 1.5rem; }
+  .llamar small { display: block; font-weight: 700; font-size: var(--t-m); }
+  .llamar span { font-family: var(--display); font-weight: 900; font-stretch: 72%; font-size: clamp(3rem, 2rem + 4vw, 5.5rem); line-height: 0.95; letter-spacing: -0.01em; }
+  .llamar:hover span { color: var(--burdeos); }
+  .botones { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+  .btn-borde { border-color: var(--noche); color: var(--noche); }
+  .btn-borde:hover { background: var(--noche); color: var(--mostaza); }
+
+  .zonas { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); border-top: 2px solid var(--noche); }
+  .zonas li { padding: 1.75rem 1.75rem 1.75rem 0; }
+  .zonas li + li { padding-left: 1.75rem; border-left: 1px solid rgba(27, 18, 16, 0.3); }
+  .zonas h3 { font-family: var(--texto); font-weight: 800; font-size: var(--t-l); margin-bottom: 1rem; }
+  .minimo { margin-bottom: 0.75rem; }
+  .minimo small { display: block; font-weight: 600; font-size: var(--t-s); }
+  .minimo { font-family: var(--display); font-weight: 850; font-stretch: 80%; font-size: 2.4rem; line-height: 1; }
+  .barrios { font-size: 1rem; max-width: 30ch; }
+  .promo { margin-top: 2rem; padding: 1rem 1.25rem; background: var(--noche); color: var(--estraza); border-radius: 4px; }
+  .avisos { margin: 2.5rem 0 0; padding: 0; list-style: none; display: grid; gap: 0.3rem; font-size: var(--t-s); font-weight: 600; }
+
+  @media (max-width: 860px) {
+    .rep-cab { grid-template-columns: 1fr; }
+    .zonas { grid-template-columns: 1fr; }
+    .zonas li, .zonas li + li { padding: 1.5rem 0; border-left: 0; border-bottom: 1px solid rgba(27, 18, 16, 0.3); }
+  }
+</style>

@@ -1,0 +1,49 @@
+---
+import { site, nav, legalLinks } from '../data/site';
+import { carta } from '../data/carta';
+import { logo } from '../data/images';
+---
+<footer class="pie">
+  <div class="wrap pie-grid">
+    <div class="pie-marca">
+      <img src={logo} alt="Logotipo de Bar Papas" width="272" height="93" loading="lazy" decoding="async" />
+      <p>{site.direccion}<br />{site.cp} {site.ciudad}</p>
+      <p><a href={site.telefonoHref}>{site.telefono}</a><br /><a href={`mailto:${site.email}`}>{site.email}</a></p>
+    </div>
+    <nav aria-label="La carta">
+      <h2>La carta</h2>
+      <ul>{carta.map((c) => <li><a href={`/es/${c.slug}`}>{c.nombre}</a></li>)}</ul>
+    </nav>
+    <nav aria-label="Bar Papas">
+      <h2>Bar Papas</h2>
+      <ul>
+        {nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+        <li><a href={site.glovo} target="_blank" rel="noopener">Pide con Glovo</a></li>
+        <li><a href={site.tripadvisor} target="_blank" rel="noopener">Opiniones en Tripadvisor</a></li>
+      </ul>
+    </nav>
+    <div>
+      <h2>Horario</h2>
+      <p>{site.horario.texto}<br />{site.horario.excepcion}</p>
+    </div>
+  </div>
+  <div class="wrap pie-legal">
+    <p>© {new Date().getFullYear()} {site.razonSocial} · CIF {site.cif}</p>
+    <ul>{legalLinks.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+  </div>
+</footer>
+
+<style>
+  .pie { background: var(--noche-2); padding: 5rem 0 2rem; font-size: 0.95rem; color: var(--humo); }
+  .pie-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 2.5rem; }
+  .pie img { width: 180px; height: auto; background: #fff; border-radius: 10px; padding: 0.6rem 0.8rem; margin-bottom: 1.5rem; }
+  .pie h2 { font-family: var(--texto); font-weight: 700; font-size: 1rem; color: var(--estraza); margin-bottom: 1rem; }
+  .pie ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.45rem; }
+  .pie a { text-decoration: none; }
+  .pie a:hover { color: var(--estraza); text-decoration: underline; text-underline-offset: 3px; }
+  .pie-legal { margin-top: 4rem; padding-top: 1.5rem; border-top: 1px solid rgba(232, 217, 191, 0.1); display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; font-size: 0.85rem; }
+  .pie-legal p { margin: 0; }
+  .pie-legal ul { display: flex; gap: 1.5rem; }
+  @media (max-width: 860px) { .pie-grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 520px) { .pie-grid { grid-template-columns: 1fr; } }
+</style>

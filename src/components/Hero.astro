@@ -1,0 +1,143 @@
+---
+import Icon from './Icon.astro';
+import { site } from '../data/site';
+import { img } from '../data/images';
+---
+<section class="hero" data-hero aria-label="Bienvenida">
+  <div class="hero-pin">
+    <!-- Plano 1: la fachada en la plaza. La cámara avanza hacia la puerta. -->
+    <div class="plano plano-fuera" data-fuera>
+      <div class="foto" data-foto-fuera>
+        <img src={img.fachada} alt="Fachada de Bar Papas en la Plaza de Carmelitas, con sus cristaleras burdeos y la puerta abierta" fetchpriority="high" decoding="async" />
+      </div>
+      <div class="velo velo-fuera" data-velo-fuera></div>
+      <div class="copy wrap" data-copy>
+        <p class="lugar" data-in>{site.direccionCorta}, {site.ciudad}. Desde hace más de 25 años.</p>
+        <h1 class="titulo" aria-label="Bar Papas">
+          <span class="t-bar" data-in>Bar</span>
+          <span class="t-papas" data-papas>Papas</span>
+        </h1>
+        <p class="sub" data-in>Hamburguesas, bocadillos, sándwiches y raciones. Siempre acompañados de nuestras auténticas papas.</p>
+        <div class="ctas" data-in>
+          <a class="btn btn-rojo" href={site.glovo} target="_blank" rel="noopener"><Icon name="bag" />Pide con Glovo</a>
+          <a class="btn btn-linea" href={site.telefonoHref}><Icon name="phone" />{site.telefono}</a>
+        </div>
+      </div>
+      <p class="pista" data-pista aria-hidden="true"><span></span>Desliza para entrar</p>
+    </div>
+
+    <!-- Plano 2: dentro del bar. -->
+    <div class="plano plano-dentro" data-dentro>
+      <div class="foto" data-foto-dentro>
+        <img src={img.interior} alt="Interior de Bar Papas: mesas de madera de colores, sillas de enea y la barra al fondo" loading="eager" decoding="async" />
+      </div>
+      <div class="velo velo-dentro"></div>
+      <div class="copy dentro wrap" data-copy-dentro>
+        <h2 class="rotulo">{site.titularPortada}</h2>
+        <div class="intro">
+          {site.introPortada.map((p) => <p>{p}</p>)}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero { position: relative; background: var(--noche); }
+  .plano { position: relative; min-height: 100svh; overflow: hidden; display: flex; align-items: flex-end; }
+  .foto { position: absolute; inset: 0; will-change: transform; }
+  .foto img { width: 100%; height: 100%; object-fit: cover; }
+  /* La puerta de la fachada está en el 62% / 60% de la foto: ahí apunta la cámara. */
+  .plano-fuera .foto img { object-position: 62% 60%; }
+  .plano-fuera .foto { transform-origin: 62% 60%; }
+  .plano-dentro .foto img { object-position: 50% 60%; }
+
+  .velo { position: absolute; inset: 0; pointer-events: none; }
+  .velo-fuera {
+    background:
+      linear-gradient(180deg, rgba(27, 18, 16, 0.55) 0%, rgba(27, 18, 16, 0) 22%),
+      linear-gradient(0deg, rgba(27, 18, 16, 0.96) 0%, rgba(27, 18, 16, 0.55) 38%, rgba(27, 18, 16, 0) 70%),
+      radial-gradient(ellipse at 62% 60%, rgba(0, 0, 0, 0) 30%, rgba(0, 0, 0, 0.35) 100%);
+  }
+  .velo-dentro {
+    background:
+      linear-gradient(90deg, rgba(27, 18, 16, 0.92) 0%, rgba(27, 18, 16, 0.7) 40%, rgba(27, 18, 16, 0.1) 75%),
+      linear-gradient(0deg, rgba(27, 18, 16, 0.6), rgba(27, 18, 16, 0) 40%);
+  }
+
+  .copy { position: relative; padding-bottom: clamp(3rem, 8vh, 6rem); padding-top: calc(var(--nav-h) + 2rem); }
+  .lugar { font-weight: 600; color: var(--mostaza); margin-bottom: 1rem; }
+  .titulo { display: flex; align-items: flex-end; gap: 0.15em; line-height: 0.8; margin-bottom: 1.5rem; }
+  .t-bar { font: 700 clamp(1.1rem, 2.2vw, 2rem)/1 var(--texto); color: var(--estraza); padding-bottom: 0.9em; }
+  .t-papas {
+    display: block;
+    font-family: var(--display); font-weight: 900; font-stretch: 58%;
+    font-size: clamp(5.5rem, 3rem + 15vw, 17rem);
+    letter-spacing: -0.02em; color: var(--estraza);
+    text-shadow: 0 6px 40px rgba(0, 0, 0, 0.35);
+  }
+  .sub { font-size: var(--t-l); line-height: 1.4; max-width: 30ch; margin-bottom: 2rem; color: var(--estraza); }
+  .ctas { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+
+  .pista {
+    position: absolute; right: var(--gutter); bottom: 2.25rem; margin: 0;
+    display: flex; align-items: center; gap: 0.75rem;
+    font-size: var(--t-s); font-weight: 600; color: var(--humo);
+  }
+  .pista span { width: 1px; height: 44px; background: linear-gradient(var(--estraza), transparent); animation: gota 2.2s ease-in-out infinite; transform-origin: top; }
+  @keyframes gota { 0% { transform: scaleY(0); } 50% { transform: scaleY(1); } 100% { transform: scaleY(1); opacity: 0; } }
+
+  .dentro { align-self: center; padding-bottom: 4rem; }
+  .dentro .rotulo { max-width: 9ch; margin-bottom: 2rem; color: var(--estraza); }
+  .intro { max-width: 46ch; font-size: var(--t-l); line-height: 1.5; }
+  .intro p:first-child { color: var(--estraza); }
+  .intro p + p { color: var(--humo); font-size: var(--t-m); }
+
+  /* Modo cine (lo activa el script si no hay reduce-motion) */
+  :global(.hero--cine) { height: 340vh; }
+  :global(.hero--cine) .hero-pin { position: sticky; top: 0; height: 100svh; overflow: hidden; }
+  :global(.hero--cine) .plano { position: absolute; inset: 0; min-height: 0; }
+  :global(.hero--cine) .plano-dentro { opacity: 0; visibility: hidden; }
+
+  @media (max-width: 700px) {
+    :global(.hero--cine) { height: 280vh; }
+    .pista { display: none; }
+    .velo-dentro { background: linear-gradient(0deg, rgba(27, 18, 16, 0.95) 10%, rgba(27, 18, 16, 0.55) 60%, rgba(27, 18, 16, 0.3)); }
+    .dentro { align-self: flex-end; }
+  }
+</style>
+
+<script>
+  import { gsap, reduced } from '../scripts/motion';
+
+  const hero = document.querySelector<HTMLElement>('[data-hero]');
+  if (hero && !reduced) {
+    hero.classList.add('hero--cine');
+    const q = (s: string) => hero.querySelector<HTMLElement>(s)!;
+    const papas = q('[data-papas]');
+
+    // Entrada al cargar: el único momento orquestado sin scroll.
+    const intro = gsap.timeline({ defaults: { ease: 'power3.out' } });
+    intro
+      .from(q('[data-foto-fuera]'), { scale: 1.12, duration: 2.4, ease: 'power2.out' }, 0)
+      .from(papas, { yPercent: 40, opacity: 0, fontStretch: '140%', duration: 1.6 }, 0.15)
+      .from(hero.querySelectorAll('[data-in]'), { y: 24, opacity: 0, duration: 1, stagger: 0.08 }, 0.5);
+
+    // Scroll: avanzamos hacia la puerta, cruzamos y aparece el interior.
+    const tl = gsap.timeline({
+      defaults: { ease: 'none' },
+      scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom bottom', scrub: 0.8 },
+    });
+    tl.to(q('[data-pista]'), { opacity: 0, duration: 0.05 }, 0)
+      .to(q('[data-copy]'), { y: -80, opacity: 0, duration: 0.22, ease: 'power1.in' }, 0.02)
+      .to(papas, { fontStretch: '150%', letterSpacing: '0.04em', duration: 0.22 }, 0.02)
+      .to(q('[data-foto-fuera]'), { scale: 3.4, duration: 0.55, ease: 'power2.in' }, 0)
+      .to(q('[data-velo-fuera]'), { opacity: 0.25, duration: 0.3 }, 0)
+      .set(q('[data-dentro]'), { visibility: 'visible' }, 0.4)
+      .fromTo(q('[data-dentro]'), { opacity: 0 }, { opacity: 1, duration: 0.14 }, 0.42)
+      .fromTo(q('[data-foto-dentro]'), { scale: 1.45 }, { scale: 1.04, duration: 0.5, ease: 'power2.out' }, 0.42)
+      .fromTo(q('[data-copy-dentro] .rotulo'), { opacity: 0, fontStretch: '125%', y: 30 }, { opacity: 1, fontStretch: '62%', y: 0, duration: 0.2, ease: 'power2.out' }, 0.56)
+      .fromTo(q('[data-copy-dentro] .intro'), { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.15, ease: 'power2.out' }, 0.66)
+      .to({}, { duration: 0.15 });
+  }
+</script>

@@ -1,0 +1,148 @@
+---
+import Icon from './Icon.astro';
+import { img } from '../data/images';
+import { site } from '../data/site';
+
+// Puntos medidos sobre la foto real (940 × 640) de la Hamburguesa Papas.
+const pasos = [
+  { x: 0.5, y: 0.5, s: 1, titulo: 'Hamburguesa Papas', texto: 'La que lleva nuestro nombre: carne, lechuga, tomate, cebolla, queso y tortilla.' },
+  { x: 0.4, y: 0.32, s: 2.2, titulo: 'Tortilla', texto: 'El detalle que la hace nuestra: la tortilla, dentro del pan.' },
+  { x: 0.42, y: 0.51, s: 2.3, titulo: 'Tomate', texto: 'Rodajas de tomate, sobre la lechuga y bajo la tortilla.' },
+  { x: 0.88, y: 0.52, s: 2.1, titulo: 'Lechuga', texto: 'Hojas de lechuga que asoman por todos los lados.' },
+  { x: 0.45, y: 0.88, s: 2.2, titulo: 'Carne', texto: 'La base de todo. ¿Con hambre? Pide doble de carne por 1,50 € más.' },
+];
+---
+<section class="ana" data-ana aria-labelledby="ana-titulo">
+  <div class="ana-pin">
+    <div class="wrap ana-grid">
+      <div class="ana-texto">
+        <h2 id="ana-titulo" class="sr-only">Hamburguesa Papas, ingrediente a ingrediente</h2>
+        <ol class="pasos" data-pasos>
+          {pasos.map((p, i) => (
+            <li class:list={['paso', { activo: i === 0 }]} data-paso={i}>
+              <h3>{p.titulo}</h3>
+              <p>{p.texto}</p>
+            </li>
+          ))}
+        </ol>
+        <div class="ana-precio" data-precio>
+          <p><span>6,50 €</span>Hamburguesa Papas</p>
+          <div class="ctas">
+            <a class="btn btn-rojo" href={site.glovo} target="_blank" rel="noopener"><Icon name="bag" />Pídela con Glovo</a>
+            <a class="btn btn-linea" href="/es/hamburguesas">Ver todas las hamburguesas</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="visor" data-visor>
+        <div class="lienzo" data-lienzo>
+          <img src={img.hamburguesas} alt="Hamburguesa Papas vista de cerca: pan, tortilla, tomate, lechuga y carne" loading="lazy" decoding="async" width="940" height="640" />
+        </div>
+        <div class="enfoque" data-enfoque aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        <p class="etiqueta" data-etiqueta aria-hidden="true"></p>
+      </div>
+    </div>
+  </div>
+  <script type="application/json" data-pasos-json set:html={JSON.stringify(pasos)} />
+</section>
+
+<style>
+  .ana { position: relative; background: var(--burdeos-2); }
+  .ana-pin { min-height: 100svh; display: flex; align-items: center; padding: 6rem 0; }
+  .ana-grid { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: clamp(2rem, 5vw, 5rem); align-items: center; }
+
+  .pasos { list-style: none; margin: 0 0 2rem; padding: 0; display: grid; }
+  .paso { grid-area: 1 / 1; }
+  .paso h3 { font-family: var(--display); font-weight: 850; font-stretch: 65%; text-transform: uppercase; font-size: var(--t-3xl); line-height: 0.88; margin-bottom: 1.25rem; color: var(--estraza); }
+  .paso p { font-size: var(--t-l); line-height: 1.45; color: var(--humo); max-width: 28ch; }
+  .ana-precio p { display: flex; align-items: baseline; gap: 0.9rem; font-weight: 600; color: var(--humo); }
+  .ana-precio span { font-family: var(--display); font-weight: 900; font-stretch: 75%; font-size: 3.2rem; color: var(--mostaza); line-height: 1; }
+  .ctas { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+
+  .visor { position: relative; aspect-ratio: 940 / 640; overflow: hidden; border-radius: 4px; background: var(--noche); box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.6); }
+  .lienzo { position: absolute; inset: 0; transform-origin: 0 0; will-change: transform; }
+  .lienzo img { width: 100%; height: 100%; object-fit: cover; }
+  .enfoque { position: absolute; left: 50%; top: 50%; width: 92px; height: 92px; margin: -46px 0 0 -46px; opacity: 0; pointer-events: none; }
+  .enfoque i { position: absolute; width: 18px; height: 18px; border-color: rgba(255, 255, 255, 0.9); border-style: solid; border-width: 0; }
+  .enfoque i:nth-child(1) { left: 0; top: 0; border-left-width: 2px; border-top-width: 2px; }
+  .enfoque i:nth-child(2) { right: 0; top: 0; border-right-width: 2px; border-top-width: 2px; }
+  .enfoque i:nth-child(3) { left: 0; bottom: 0; border-left-width: 2px; border-bottom-width: 2px; }
+  .enfoque i:nth-child(4) { right: 0; bottom: 0; border-right-width: 2px; border-bottom-width: 2px; }
+  .etiqueta { position: absolute; left: 50%; top: calc(50% + 58px); transform: translateX(-50%); margin: 0; padding: 0.3rem 0.7rem; background: rgba(27, 18, 16, 0.75); color: #fff; font-size: var(--t-s); font-weight: 700; border-radius: 3px; opacity: 0; white-space: nowrap; }
+
+  /* Sin animación: todos los pasos uno debajo de otro. */
+  .ana:not(.ana--cine) .paso { grid-area: auto; margin-bottom: 1.5rem; }
+  .ana:not(.ana--cine) .paso h3 { font-size: var(--t-xl); }
+  .ana:not(.ana--cine) .paso:first-child h3 { font-size: var(--t-2xl); }
+
+  :global(.ana--cine) { height: 520vh; }
+  :global(.ana--cine) .ana-pin { position: sticky; top: 0; height: 100svh; padding: calc(var(--nav-h) + 1rem) 0 2rem; }
+  :global(.ana--cine) .paso { opacity: 0; visibility: hidden; }
+  :global(.ana--cine) .paso.activo { opacity: 1; visibility: visible; }
+
+  @media (max-width: 860px) {
+    .ana-grid { grid-template-columns: 1fr; }
+    .visor { order: -1; }
+    :global(.ana--cine) .paso h3 { font-size: var(--t-2xl); margin-bottom: 0.6rem; }
+    :global(.ana--cine) .paso p { font-size: var(--t-m); }
+    :global(.ana--cine) .pasos { margin-bottom: 1rem; }
+    .ana-precio span { font-size: 2.4rem; }
+  }
+</style>
+
+<script>
+  import { gsap, reduced } from '../scripts/motion';
+
+  const sec = document.querySelector<HTMLElement>('[data-ana]');
+  if (sec && !reduced) {
+    sec.classList.add('ana--cine');
+    const pasos = JSON.parse(sec.querySelector('[data-pasos-json]')!.textContent!) as { x: number; y: number; s: number; titulo: string }[];
+    const visor = sec.querySelector<HTMLElement>('[data-visor]')!;
+    const lienzo = sec.querySelector<HTMLElement>('[data-lienzo]')!;
+    const enfoque = sec.querySelector<HTMLElement>('[data-enfoque]')!;
+    const etiqueta = sec.querySelector<HTMLElement>('[data-etiqueta]')!;
+    const items = [...sec.querySelectorAll<HTMLElement>('[data-paso]')];
+
+    // Lleva el punto (x, y) de la foto al centro del visor, sin enseñar bordes.
+    const camara = (p: { x: number; y: number; s: number }) => {
+      const W = visor.clientWidth, H = visor.clientHeight;
+      const tx = gsap.utils.clamp(W - W * p.s, 0, W / 2 - p.x * W * p.s);
+      const ty = gsap.utils.clamp(H - H * p.s, 0, H / 2 - p.y * H * p.s);
+      return { x: tx, y: ty, scale: p.s };
+    };
+
+    let actual = 0;
+    const activar = (i: number) => {
+      if (i === actual) return;
+      actual = i;
+      items.forEach((el, k) => el.classList.toggle('activo', k === i));
+      etiqueta.textContent = i > 0 ? pasos[i].titulo : '';
+      gsap.fromTo(items[i], { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: 'power2.out' });
+    };
+
+    const tl = gsap.timeline({
+      defaults: { ease: 'power2.inOut' },
+      scrollTrigger: {
+        trigger: sec, start: 'top top', end: 'bottom bottom', scrub: 0.9, invalidateOnRefresh: true,
+        onUpdate: (st) => {
+          // El texto cambia a mitad de cada movimiento de cámara, cuando el ingrediente ya se ve.
+          const t = st.progress * tl.duration();
+          const n = pasos.length;
+          let paso = Math.floor((t - 0.5) / 1.2) + 1;
+          if (t < 0.5 || paso >= n) paso = 0;
+          activar(paso);
+        },
+      },
+    });
+
+    gsap.set(lienzo, camara(pasos[0]));
+    pasos.slice(1).forEach((p, i) => {
+      tl.to(lienzo, { ...camara(p), duration: 1, x: () => camara(p).x, y: () => camara(p).y }, i * 1.2)
+        .fromTo(enfoque, { opacity: 0, scale: 1.5 }, { opacity: 1, scale: 1, duration: 0.3, ease: 'power3.out' }, i * 1.2 + 0.75)
+        .fromTo(etiqueta, { opacity: 0 }, { opacity: 1, duration: 0.2 }, i * 1.2 + 0.85)
+        .to([enfoque, etiqueta], { opacity: 0, duration: 0.15 }, i * 1.2 + 1.15);
+    });
+    tl.to(lienzo, { ...camara(pasos[0]), duration: 1, x: () => camara(pasos[0]).x, y: () => camara(pasos[0]).y }, (pasos.length - 1) * 1.2)
+      .to({}, { duration: 0.4 });
+  }
+</script>

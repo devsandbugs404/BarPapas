@@ -1,0 +1,20 @@
+---
+import Icon from './Icon.astro';
+import { site } from '../data/site';
+const a = site.alergenos;
+---
+<aside class="alg" aria-labelledby="alg-titulo">
+  <h2 id="alg-titulo">Alérgenos</h2>
+  <p>{a.aviso}</p>
+  <ul>{a.lista.map((x) => <li>{x}</li>)}</ul>
+  <a href={site.cartaPdf} target="_blank" rel="noopener"><Icon name="file" />{a.detalle} (PDF)</a>
+</aside>
+
+<style>
+  .alg { border: 2px solid var(--tinta); border-radius: 6px; padding: 1.5rem; font-size: 0.95rem; }
+  .alg h2 { font-family: var(--texto); font-weight: 800; font-size: 1.05rem; margin-bottom: 0.5rem; }
+  .alg ul { list-style: none; margin: 1rem 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .alg li { padding: 0.25rem 0.65rem; border-radius: 999px; background: rgba(42, 29, 24, 0.08); font-size: 0.85rem; font-weight: 600; }
+  .alg a { display: inline-flex; gap: 0.5rem; align-items: flex-start; font-weight: 700; text-underline-offset: 3px; }
+  .alg :global(svg) { width: 1.2em; height: 1.2em; flex: none; margin-top: 0.1em; }
+</style>

@@ -1,0 +1,92 @@
+---
+import Base from '../../layouts/Base.astro';
+import Cabecera from '../../components/Cabecera.astro';
+import MenuLista from '../../components/MenuLista.astro';
+import Alergenos from '../../components/Alergenos.astro';
+import Reparto from '../../components/Reparto.astro';
+import Icon from '../../components/Icon.astro';
+import { carta } from '../../data/carta';
+import { img } from '../../data/images';
+import { site } from '../../data/site';
+---
+<Base title="Carta" description="Carta completa de Bar Papas en Salamanca con precios: hamburguesas, sándwiches, bocadillos, raciones, papas, bebidas y postres.">
+  <Cabecera titulo="Carta" entradilla="Todo lo que cocinamos, con precios. También a domicilio." migas={[{ href: '/', label: 'Inicio' }, { label: 'Carta' }]}>
+    <nav class="saltos" aria-label="Secciones de la carta">
+      {carta.map((c) => <a href={`#${c.slug}`}>{c.nombre}</a>)}
+    </nav>
+  </Cabecera>
+
+  <div class="carta papel" data-carta>
+    <div class="wrap carta-grid">
+      <div class="fotos" aria-hidden="true">
+        <div class="fotos-pin">
+          {carta.map((c, i) => (
+            <figure class:list={['foto', { visible: i === 0 }]} data-foto={c.slug}>
+              <img src={img[c.foto]} alt="" loading={i < 2 ? 'eager' : 'lazy'} decoding="async" />
+              <figcaption>{c.nombre}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
+
+      <div class="secciones">
+        {carta.map((c) => (
+          <section id={c.slug} class="seccion" data-seccion={c.slug} aria-labelledby={`t-${c.slug}`}>
+            <img class="foto-movil" src={img[c.foto]} alt="" loading="lazy" decoding="async" />
+            <h2 id={`t-${c.slug}`} class="rotulo rotulo-m">{c.nombre}</h2>
+            <p class="ent">{c.entradilla}</p>
+            <MenuLista categoria={c} />
+            <a class="ver" href={`/es/${c.slug}`}>Página de {c.nombre.toLowerCase()}</a>
+          </section>
+        ))}
+        <Alergenos />
+        <p class="aviso-precios">{site.reparto.precios}</p>
+        <a class="btn btn-oscuro" href={site.cartaPdf} target="_blank" rel="noopener"><Icon name="file" />Descargar carta domicilio</a>
+      </div>
+    </div>
+  </div>
+  <Reparto />
+</Base>
+
+<style>
+  .saltos { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 2rem; }
+  .saltos a { padding: 0.55rem 1rem; border: 1px solid rgba(232, 217, 191, 0.3); border-radius: 999px; text-decoration: none; font-weight: 600; font-size: var(--t-s); }
+  .saltos a:hover { background: var(--estraza); color: var(--noche); }
+
+  .carta { padding: clamp(4rem, 8vw, 7rem) 0; }
+  .carta-grid { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: clamp(2rem, 6vw, 6rem); }
+  .fotos-pin { position: sticky; top: calc(var(--nav-h) + 2rem); aspect-ratio: 4 / 5; }
+  .foto { position: absolute; inset: 0; margin: 0; border-radius: 4px; overflow: hidden; opacity: 0; transform: scale(1.04); transition: opacity 0.7s ease, transform 1.2s cubic-bezier(0.2, 0.7, 0.2, 1); box-shadow: 0 30px 60px -25px rgba(27, 18, 16, 0.5); }
+  .foto.visible { opacity: 1; transform: none; }
+  .foto img { width: 100%; height: 100%; object-fit: cover; }
+  .foto figcaption { position: absolute; left: 1rem; bottom: 1rem; padding: 0.35rem 0.8rem; background: rgba(27, 18, 16, 0.8); color: var(--estraza); border-radius: 999px; font-weight: 700; font-size: var(--t-s); }
+
+  .seccion { padding-bottom: 4.5rem; margin-bottom: 4.5rem; border-bottom: 2px solid var(--tinta); scroll-margin-top: calc(var(--nav-h) + 1rem); }
+  .seccion .rotulo { color: var(--burdeos); margin-bottom: 0.75rem; }
+  .ent { font-size: var(--t-l); line-height: 1.4; max-width: 36ch; margin-bottom: 1.5rem; color: rgba(42, 29, 24, 0.8); }
+  .ver { display: inline-block; margin-top: 1.5rem; font-weight: 700; text-underline-offset: 4px; }
+  .foto-movil { display: none; }
+  .aviso-precios { margin: 2rem 0 1rem; font-size: var(--t-s); }
+
+  @media (max-width: 860px) {
+    .carta-grid { grid-template-columns: 1fr; }
+    .fotos { display: none; }
+    .foto-movil { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 4px; margin-bottom: 1.5rem; }
+  }
+</style>
+
+<script>
+  // La foto de la izquierda cambia según la sección que estés leyendo.
+  const fotos = [...document.querySelectorAll<HTMLElement>('[data-foto]')];
+  const io = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((e) => {
+        if (!e.isIntersecting) return;
+        const slug = (e.target as HTMLElement).dataset.seccion;
+        fotos.forEach((f) => f.classList.toggle('visible', f.dataset.foto === slug));
+      });
+    },
+    { rootMargin: '-45% 0px -50% 0px' },
+  );
+  document.querySelectorAll('[data-seccion]').forEach((s) => io.observe(s));
+</script>

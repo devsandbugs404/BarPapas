@@ -1,0 +1,25 @@
+---
+import Base from '../../layouts/Base.astro';
+import Cabecera from '../../components/Cabecera.astro';
+import Reparto from '../../components/Reparto.astro';
+import Icon from '../../components/Icon.astro';
+import { site } from '../../data/site';
+import { img } from '../../data/images';
+---
+<Base title="Pide por teléfono" description="Pide a domicilio en Bar Papas (Salamanca) llamando al 923 26 77 16 o con Glovo. Zonas de reparto y pedido mínimo.">
+  <Cabecera titulo="Pide por teléfono" entradilla="Llámanos, dinos qué te apetece y te lo llevamos a casa." foto={img.papasCasa} migas={[{ href: '/', label: 'Inicio' }, { label: 'Pide por teléfono' }]}>
+    <a class="numero" href={site.telefonoHref}><Icon name="phone" />{site.telefono}</a>
+    <div class="ctas">
+      <a class="btn btn-rojo" href={site.cartaPdf} target="_blank" rel="noopener"><Icon name="file" />Ver carta</a>
+      <a class="btn btn-linea" href={site.glovo} target="_blank" rel="noopener"><Icon name="bag" />Pide con Glovo</a>
+    </div>
+  </Cabecera>
+  <Reparto />
+</Base>
+
+<style>
+  .numero { display: inline-flex; align-items: center; gap: 1rem; margin: 0.5rem 0 2rem; text-decoration: none; font-family: var(--display); font-weight: 900; font-stretch: 72%; font-size: clamp(3.2rem, 2rem + 6vw, 7rem); line-height: 0.9; color: var(--mostaza); }
+  .numero :global(svg) { width: 0.55em; height: 0.55em; }
+  .numero:hover { color: var(--estraza); }
+  .ctas { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+</style>

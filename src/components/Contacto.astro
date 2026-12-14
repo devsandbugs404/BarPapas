@@ -1,0 +1,130 @@
+---
+import Icon from './Icon.astro';
+import { site, legalLinks } from '../data/site';
+interface Props { titulo?: 'h1' | 'h2' }
+const { titulo = 'h2' } = Astro.props;
+const H = titulo;
+const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT ?? '';
+---
+<section class="con papel" aria-labelledby="con-titulo">
+  <div class="wrap con-grid">
+    <div class="con-texto">
+      <H id="con-titulo" class="rotulo" data-rotulo>Escríbenos</H>
+      <p class="entradilla">¿Una duda, un encargo para un grupo o una sugerencia? Te contestamos por correo o por teléfono.</p>
+      <a class="tel-grande" href={site.telefonoHref}><Icon name="phone" />{site.telefono}</a>
+    </div>
+
+    <form class="form" data-form data-endpoint={endpoint} data-email={site.email} novalidate>
+      <div class="campos">
+        <label>Nombre<input name="nombre" autocomplete="name" required /></label>
+        <label>E-mail<input name="email" type="email" autocomplete="email" required /></label>
+        <label>Teléfono<input name="telefono" type="tel" autocomplete="tel" /></label>
+        <label>Asunto<input name="asunto" required /></label>
+        <label class="ancho">Comentario<textarea name="comentario" rows="5" required></textarea></label>
+      </div>
+      <label class="check">
+        <input type="checkbox" name="acepto" required />
+        <span>He leído y acepto el <a href={legalLinks[0].href}>aviso legal</a> y el <a href={legalLinks[1].href}>aviso de protección de datos de carácter personal</a></span>
+      </label>
+      <label class="check">
+        <input type="checkbox" name="comerciales" />
+        <span>Consiento el envío de comunicaciones comerciales de {site.razonSocial} por todos los medios disponibles, incluidos los electrónicos</span>
+      </label>
+      <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="trampa" aria-hidden="true" />
+      <div class="enviar">
+        <button class="btn btn-rojo" type="submit">Enviar</button>
+        <p class="estado-form" data-msg role="status" aria-live="polite"></p>
+      </div>
+
+      <details class="aviso">
+        <summary>Aviso de protección de datos de carácter personal</summary>
+        <p>En virtud de lo dispuesto en el reglamento (UE) 2016/679 del parlamento europeo y del consejo de 27 de abril de 2016 relativo a la protección de las personas físicas y la LSSI-CE 34/2002, de 11 de julio, de la Sociedad de la Información y de Comercio Electrónico:</p>
+        <h3>Le informamos</h3>
+        <p>Que antes de firmar la solicitud, debe leer la información básica en el apartado sobre «Protección de Datos de Carácter Personal» que se presenta en la zona <a href={legalLinks[1].href}>Política de Privacidad</a>.</p>
+        <p><strong>Responsable del Tratamiento:</strong> {site.razonSocial}</p>
+        <p><strong>Legitimidad:</strong> al marcar la casilla de Acepto del formulario de la zona de Contacto, nos legitima a inscribir sus datos en nuestro fichero y desarrollar la finalidad.</p>
+        <p><strong>Finalidad:</strong> atender la solicitud que nos hace a través del formulario de contacto, que se le hará llegar a través de medios como el correo electrónico o telefónico.</p>
+        <p><strong>Destinatarios:</strong> se comunicarán sus datos a terceros para cumplir las obligaciones legales y, se comunicarían a otras empresas colaboradoras, si fuera necesario para prestar los servicios que usted nos solicite.</p>
+        <p><strong>Derechos:</strong> queda informado de que puede ejercer, en cualquier momento, los derechos de acceso, rectificación, supresión, oposición, limitación del tratamiento y portabilidad de sus datos de carácter personal mediante solicitud a través del formulario de contacto.</p>
+        <p><strong>Comunicaciones comerciales y promocionales:</strong> al inscribir sus datos nos autoriza al envío de comunicaciones legales, informativas y promocionales a través de medios electrónicos y/o convencionales.</p>
+        <p><strong>Información adicional:</strong> puede consultar la información adicional y detallada sobre el Aviso Legal, Protección de Datos y LSSI-CE visitando el <a href={legalLinks[0].href}>Aviso legal</a> de nuestra página web.</p>
+      </details>
+    </form>
+  </div>
+</section>
+
+<style>
+  .con { padding: clamp(5rem, 10vw, 8rem) 0; }
+  .con-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: clamp(2rem, 6vw, 6rem); }
+  .con-texto .rotulo { color: var(--burdeos); margin-bottom: 1.5rem; }
+  .con-texto .entradilla { color: rgba(42, 29, 24, 0.8); }
+  .tel-grande { display: inline-flex; align-items: center; gap: 0.75rem; margin-top: 1rem; text-decoration: none; font-family: var(--display); font-weight: 900; font-stretch: 75%; font-size: clamp(2.2rem, 1.5rem + 2.5vw, 3.4rem); color: var(--rojo); }
+  .tel-grande :global(svg) { width: 0.7em; height: 0.7em; }
+  .campos { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 1.25rem; }
+  .campos label { display: grid; gap: 0.35rem; font-weight: 700; font-size: var(--t-s); }
+  .ancho { grid-column: 1 / -1; }
+  input:not([type='checkbox']), textarea {
+    font: inherit; font-weight: 400; font-size: 1rem; color: var(--tinta);
+    background: rgba(255, 255, 255, 0.55); border: 1px solid rgba(42, 29, 24, 0.3); border-radius: 4px;
+    padding: 0.8rem 0.9rem; min-height: 48px; width: 100%;
+  }
+  input:focus, textarea:focus { outline: 2px solid var(--burdeos); outline-offset: 0; border-color: var(--burdeos); }
+  [aria-invalid='true'] { border-color: var(--rojo) !important; background: rgba(215, 38, 30, 0.06) !important; }
+  .check { display: flex; gap: 0.75rem; align-items: flex-start; margin-top: 1.1rem; font-size: 0.92rem; line-height: 1.45; }
+  .check input { width: 20px; height: 20px; flex: none; margin-top: 0.1rem; accent-color: var(--burdeos); }
+  .trampa { position: absolute; left: -9999px; }
+  .enviar { display: flex; align-items: center; gap: 1.25rem; margin-top: 1.75rem; flex-wrap: wrap; }
+  .estado-form { margin: 0; font-weight: 700; }
+  .estado-form.error { color: var(--rojo-hover); }
+  .estado-form.ok { color: #2f6b34; }
+  .aviso { margin-top: 2.5rem; border-top: 1px solid rgba(42, 29, 24, 0.25); padding-top: 1rem; font-size: 0.88rem; color: rgba(42, 29, 24, 0.85); }
+  .aviso summary { cursor: pointer; font-weight: 700; padding: 0.4rem 0; }
+  .aviso h3 { font-family: var(--texto); font-size: 0.9rem; font-weight: 800; margin: 1rem 0 0.5rem; }
+  .aviso p { max-width: 70ch; }
+  @media (max-width: 860px) { .con-grid { grid-template-columns: 1fr; } }
+  @media (max-width: 520px) { .campos { grid-template-columns: 1fr; } }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLFormElement>('[data-form]').forEach((form) => {
+    const msg = form.querySelector<HTMLElement>('[data-msg]')!;
+    const decir = (t: string, tipo: 'ok' | 'error') => { msg.textContent = t; msg.className = `estado-form ${tipo}`; };
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      let primero: HTMLElement | null = null;
+      form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('[required]').forEach((f) => {
+        const ok = f.type === 'checkbox' ? (f as HTMLInputElement).checked : f.checkValidity() && f.value.trim() !== '';
+        f.setAttribute('aria-invalid', String(!ok));
+        if (!ok && !primero) primero = f;
+      });
+      if (primero) {
+        (primero as HTMLElement).focus();
+        decir((primero as HTMLInputElement).type === 'checkbox'
+          ? 'Marca la casilla de aceptación del aviso legal para poder enviar.'
+          : 'Revisa los campos marcados: nombre, e-mail válido, asunto y comentario son obligatorios.', 'error');
+        return;
+      }
+      const datos = new FormData(form);
+      if (datos.get('_gotcha')) return;
+
+      const endpoint = form.dataset.endpoint;
+      if (endpoint) {
+        decir('Enviando…', 'ok');
+        try {
+          const r = await fetch(endpoint, { method: 'POST', body: datos, headers: { Accept: 'application/json' } });
+          if (!r.ok) throw new Error(String(r.status));
+          form.reset();
+          decir('Mensaje enviado. Te responderemos lo antes posible.', 'ok');
+        } catch {
+          decir(`No se ha podido enviar. Llámanos o escribe a ${form.dataset.email}.`, 'error');
+        }
+        return;
+      }
+      // Sin servidor configurado: abre el correo del usuario con el mensaje ya escrito.
+      const cuerpo = `Nombre: ${datos.get('nombre')}\nE-mail: ${datos.get('email')}\nTeléfono: ${datos.get('telefono') || '-'}\nAcepta comunicaciones comerciales: ${datos.get('comerciales') ? 'Sí' : 'No'}\n\n${datos.get('comentario')}`;
+      window.location.href = `mailto:${form.dataset.email}?subject=${encodeURIComponent(String(datos.get('asunto')))}&body=${encodeURIComponent(cuerpo)}`;
+      decir('Se ha abierto tu programa de correo con el mensaje listo para enviar.', 'ok');
+    });
+  });
+</script>

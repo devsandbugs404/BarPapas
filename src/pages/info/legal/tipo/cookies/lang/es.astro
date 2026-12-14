@@ -1,0 +1,42 @@
+---
+import Legal from '../../../../../../layouts/Legal.astro';
+import { site } from '../../../../../../data/site';
+---
+<Legal titulo="Política de cookies">
+  <p>De conformidad con lo establecido en el artículo 22.2 de la LSSICE (Ley 34/2002, de 11 de julio), te informo de lo relativo al uso y tratamiento de dispositivos de almacenamiento y recuperación de datos en equipos terminales de los destinatarios, dispositivos comúnmente denominados “cookies”, en esta web de la empresa</p>
+  <ul>
+    <li><strong>Nombre del titular/responsable:</strong> {site.razonSocial}</li>
+    <li><strong>Domicilio:</strong> {site.direccion}, {site.ciudad}. {site.cp}. {site.pais}</li>
+    <li><strong>Email:</strong> {site.emailLegal}</li>
+    <li><strong>NIF/CIF:</strong> {site.cif}</li>
+  </ul>
+
+  <h2>¿Qué son las Cookies?</h2>
+  <p>Aunque sea generalizar un poco, podemos definir las “cookies” como pequeños ficheros de texto que se almacenan en tu equipo o dispositivo cuando accedes a un sitio web.</p>
+  <p>Esos archivos de texto principalmente recogen datos de uso y navegación que luego pueden recuperarse y utilizarse por el responsable de esa cookie para diversas finalidades: comportamiento del usuario, personalización de características determinadas de la navegación, características de su navegador o dispositivos utilizados, etc.</p>
+  <p>Existen diversos tipos de cookies, pero quiero advertirte fundamentalmente sobre lo que son cookies propias (las que genera esta página web) y cookies de terceros (que son las que depositan en tu equipo servicios externos o de terceros que utilizo con alguna finalidad en esta web).</p>
+
+  <h2>¿Qué cookies utiliza esta web? ¿Cuánto duran? ¿Con qué finalidad?</h2>
+  <p>En ningún caso me sirvo de cookies que puedan recopilar información sensible sobre ti ni sobre tu identidad o perfil. Nunca sabré quién eres.</p>
+  <p>Esta web no instala cookies propias. El mapa de Google Maps de la sección de contacto solo se carga si pulsas el botón «Mostrar mapa»; a partir de ese momento Google puede instalar sus propias cookies:</p>
+  <table>
+    <thead><tr><th>Nombre</th><th>Duración</th><th>Finalidad</th></tr></thead>
+    <tbody>
+      <tr><td>1P_JAR</td><td>1 mes</td><td>De terceros: Google. Utilizada para identificar los servicios de google en uso.</td></tr>
+      <tr><td>NID</td><td>10 minutos</td><td>De terceros: Google. Utilizada para identificar los servicios de google en uso.</td></tr>
+      <tr><td>OGPC</td><td>1 mes</td><td>De terceros: Google. Utilizada para identificar los servicios de google en uso.</td></tr>
+    </tbody>
+  </table>
+  <p>Revisaremos este listado de cookies de nuestro sitio web de forma frecuente. Si en el uso de esta web detectases alguna cookie que no se encuentra en dicho listado, puedes escribirme un correo a <a href={`mailto:${site.emailLegal}`}>{site.emailLegal}</a> para que la examine y, en su caso, la incluya en el mismo.</p>
+
+  <h2>¿Cómo gestionar las cookies?</h2>
+  <p>Puedes revisar la configuración de tu navegador para que te notifique antes de descargar cookies a tu terminal o dispositivo, así como también puedes proceder a la eliminación de las cookies ya instaladas.</p>
+  <p>Aquí tienes un breve acceso a las instrucciones para la gestión de cookies en los navegadores más usados</p>
+  <ul>
+    <li><a href="https://support.google.com/chrome/answer/95647" target="_blank" rel="noopener">Cómo borrar, habilitar, y administrar cookies en Google Chrome</a></li>
+    <li><a href="https://support.mozilla.org/es/kb/Borrar%20cookies" target="_blank" rel="noopener">Habilitar y deshabilitar cookies que los sitios web utilizan para rastrear tus preferencias – Mozilla Firefox</a></li>
+    <li><a href="https://support.microsoft.com/es-es/help/17442/windows-internet-explorer-delete-manage-cookies" target="_blank" rel="noopener">Bloquear o permitir cookies en Internet Explorer</a></li>
+    <li><a href="https://support.apple.com/kb/ph21411?locale=es_ES" target="_blank" rel="noopener">Gestionar cookies y datos de sitios web en Safari (Apple)</a></li>
+  </ul>
+  <p>También puedes utilizar extensiones o complementos para tu navegador que te permitan elegir qué cookies permitir y cuáles rechazar, y, en general puedes usar cualesquiera navegadores con navegación anónima y otras tecnologías conocidas como DNT (Do not track).</p>
+</Legal>

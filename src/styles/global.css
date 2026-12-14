@@ -1,0 +1,153 @@
+@import '@fontsource-variable/anybody/standard.css';
+@import '@fontsource-variable/public-sans/wght.css';
+
+/* Paleta sacada del propio local: la noche de la plaza, el burdeos de la fachada,
+   el rojo del rótulo, el mostaza del reparto y el papel de estraza en el que se envuelve un bocata. */
+:root {
+  --noche: #1b1210;
+  --noche-2: #241815;
+  --burdeos: #5c1820;
+  --burdeos-2: #44121a;
+  --rojo: #d7261e;
+  --rojo-hover: #b81d16;
+  --mostaza: #e2a23b;
+  --estraza: #e8d9bf;
+  --estraza-2: #d9c6a5;
+  --tinta: #2a1d18;
+  --humo: rgba(232, 217, 191, 0.72);
+
+  --display: 'Anybody Variable', 'Arial Narrow', sans-serif;
+  --texto: 'Public Sans Variable', system-ui, sans-serif;
+
+  /* Escala modular 1.25 */
+  --t-xs: 0.8rem;
+  --t-s: 0.9rem;
+  --t-m: 1.0625rem;
+  --t-l: 1.33rem;
+  --t-xl: clamp(1.6rem, 1.2rem + 1.4vw, 2.2rem);
+  --t-2xl: clamp(2.2rem, 1.4rem + 3vw, 3.6rem);
+  --t-3xl: clamp(3rem, 1.5rem + 6vw, 6.5rem);
+
+  --gutter: clamp(1.25rem, 4vw, 3.5rem);
+  --max: 1240px;
+  --nav-h: 72px;
+
+  --grano: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--nav-h) + 1rem); }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+
+body {
+  margin: 0;
+  background: var(--noche);
+  color: var(--estraza);
+  font-family: var(--texto);
+  font-size: var(--t-m);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Grano fotográfico sobre toda la web: une fotos de móvil y tipografía en una misma textura. */
+body::after {
+  content: '';
+  position: fixed;
+  inset: -50%;
+  z-index: 100;
+  pointer-events: none;
+  background-image: var(--grano);
+  opacity: 0.07;
+  mix-blend-mode: overlay;
+}
+
+img { display: block; max-width: 100%; }
+a { color: inherit; }
+p { margin: 0 0 1em; }
+h1, h2, h3, h4 { margin: 0; font-family: var(--display); font-weight: 800; line-height: 0.95; letter-spacing: -0.01em; }
+
+:focus-visible { outline: 3px solid var(--mostaza); outline-offset: 3px; border-radius: 2px; }
+
+.wrap { width: min(100% - 2 * var(--gutter), var(--max)); margin-inline: auto; }
+
+.skip {
+  position: absolute; left: 1rem; top: -4rem; z-index: 200;
+  background: var(--mostaza); color: var(--noche); padding: 0.6rem 1rem; font-weight: 700;
+}
+.skip:focus { top: 1rem; }
+
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Botones */
+.btn {
+  display: inline-flex; align-items: center; gap: 0.6rem;
+  min-height: 52px; padding: 0 1.4rem;
+  font: 700 var(--t-m)/1 var(--texto);
+  text-decoration: none; border-radius: 999px; border: 2px solid transparent;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+  cursor: pointer;
+}
+.btn svg { width: 1.15em; height: 1.15em; flex: none; }
+.btn-rojo { background: var(--rojo); color: #fff; }
+.btn-rojo:hover { background: var(--rojo-hover); }
+.btn-linea { border-color: currentColor; color: var(--estraza); background: transparent; }
+.btn-linea:hover { background: var(--estraza); color: var(--noche); border-color: var(--estraza); }
+.btn-oscuro { background: var(--noche); color: var(--estraza); }
+.btn-oscuro:hover { background: var(--burdeos); }
+
+/* Títulos de sección: tipografía estirada como un rótulo de fachada. */
+.rotulo {
+  font-family: var(--display);
+  font-size: var(--t-3xl);
+  font-weight: 850;
+  font-stretch: 62%;
+  line-height: 0.88;
+  text-transform: uppercase;
+  letter-spacing: -0.005em;
+}
+.rotulo-m { font-size: var(--t-2xl); }
+
+.entradilla { font-size: var(--t-l); line-height: 1.45; max-width: 34ch; color: var(--humo); }
+
+/* Papel de estraza: fondo de la carta. */
+.papel {
+  position: relative;
+  isolation: isolate;
+  background: linear-gradient(180deg, #ede0c8, #e4d4b6);
+  color: var(--tinta);
+}
+.papel::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: var(--grano);
+  opacity: 0.18;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+
+/* Lista de precios con puntos guía, como su carta impresa. */
+.precios { list-style: none; margin: 0; padding: 0; }
+.precios li { padding: 0.85rem 0; border-bottom: 1px solid rgba(42, 29, 24, 0.14); }
+.precios li:last-child { border-bottom: 0; }
+.precios .fila { display: flex; align-items: baseline; gap: 0.5rem; }
+.precios .nombre { font-weight: 700; font-size: 1.05rem; }
+.precios .guia { flex: 1; border-bottom: 2px dotted rgba(42, 29, 24, 0.35); transform: translateY(-0.3em); min-width: 1.5rem; }
+.precios .precio { font-family: var(--display); font-weight: 800; font-stretch: 85%; font-size: 1.2rem; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.precios .consultar { font-family: var(--texto); font-weight: 600; font-size: 0.9rem; opacity: 0.7; font-stretch: 100%; }
+.precios .desc { margin: 0.2rem 0 0; font-size: 0.95rem; color: rgba(42, 29, 24, 0.75); max-width: 52ch; }
+.precios .variantes { display: flex; gap: 1.25rem; flex-wrap: wrap; }
+.precios .variantes span { white-space: nowrap; }
+.precios .variantes small { font-size: 0.85rem; opacity: 0.7; margin-right: 0.35rem; font-family: var(--texto); font-weight: 600; }
+
+.nota-carta { margin: 1rem 0 0; font-weight: 700; color: var(--burdeos); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}

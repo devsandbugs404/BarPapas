@@ -1,0 +1,39 @@
+---
+import type { Categoria } from '../data/carta';
+interface Props { categoria: Categoria; nivel?: 2 | 3 }
+const { categoria, nivel = 3 } = Astro.props;
+const Sub = nivel === 2 ? 'h2' : 'h3';
+---
+<div class="menu">
+  {categoria.grupos.map((g) => (
+    <div class="grupo">
+      {g.titulo && <Sub class="grupo-titulo">{g.titulo}</Sub>}
+      <ul class="precios">
+        {g.items.map((it) => (
+          <li>
+            <div class="fila">
+              <span class="nombre">{it.nombre}</span>
+              <span class="guia" aria-hidden="true"></span>
+              {it.variantes ? (
+                <span class="precio variantes">
+                  {it.variantes.map((v) => <span><small>{v.etiqueta}</small>{v.precio}</span>)}
+                </span>
+              ) : it.precio ? (
+                <span class="precio">{it.precio}</span>
+              ) : (
+                <span class="precio consultar">Consultar</span>
+              )}
+            </div>
+            {it.descripcion && <p class="desc">{it.descripcion}</p>}
+          </li>
+        ))}
+      </ul>
+      {g.nota && <p class="nota-carta">{g.nota}</p>}
+    </div>
+  ))}
+</div>
+
+<style>
+  .grupo + .grupo { margin-top: 3rem; }
+  .grupo-titulo { font-family: var(--display); font-weight: 800; font-stretch: 80%; font-size: var(--t-xl); color: var(--burdeos); margin-bottom: 0.5rem; }
+</style>

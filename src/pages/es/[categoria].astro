@@ -1,0 +1,67 @@
+---
+import Base from '../../layouts/Base.astro';
+import Cabecera from '../../components/Cabecera.astro';
+import MenuLista from '../../components/MenuLista.astro';
+import Alergenos from '../../components/Alergenos.astro';
+import Icon from '../../components/Icon.astro';
+import { carta, type Categoria } from '../../data/carta';
+import { img } from '../../data/images';
+import { site } from '../../data/site';
+
+export function getStaticPaths() {
+  return carta.map((c, i) => ({ params: { categoria: c.slug }, props: { c, sig: carta[(i + 1) % carta.length] } }));
+}
+const { c, sig } = Astro.props as { c: Categoria; sig: Categoria };
+---
+<Base title={c.titulo} description={`${c.nombre} de Bar Papas en Salamanca: ${c.entradilla} Consulta precios y pide a domicilio.`}>
+  <Cabecera titulo={c.nombre} entradilla={c.entradilla} foto={img[c.foto]} migas={[{ href: '/', label: 'Inicio' }, { href: '/es/carta', label: 'Carta' }, { label: c.nombre }]}>
+    <div class="ctas">
+      <a class="btn btn-rojo" href={site.glovo} target="_blank" rel="noopener"><Icon name="bag" />Pide con Glovo</a>
+      <a class="btn btn-linea" href={site.telefonoHref}><Icon name="phone" />{site.telefono}</a>
+    </div>
+  </Cabecera>
+
+  <div class="cat papel">
+    <div class="wrap cat-grid">
+      <div class="lista">
+        <MenuLista categoria={c} nivel={2} />
+      </div>
+      <aside class="lateral">
+        <Alergenos />
+        <nav class="otras" aria-label="Carta">
+          <h2>Carta</h2>
+          <ul>
+            {carta.map((o) => (
+              <li><a href={`/es/${o.slug}`} aria-current={o.slug === c.slug ? 'page' : undefined}>{o.nombre}</a></li>
+            ))}
+          </ul>
+        </nav>
+      </aside>
+    </div>
+    <div class="wrap">
+      <a class="siguiente" href={`/es/${sig.slug}`}>
+        <small>Sigue con</small>
+        <span>{sig.nombre}</span>
+        <img src={img[sig.foto]} alt="" loading="lazy" decoding="async" />
+      </a>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .ctas { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem; }
+  .cat { padding: clamp(4rem, 8vw, 6rem) 0; }
+  .cat-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: clamp(2rem, 6vw, 6rem); align-items: start; }
+  .lateral { position: sticky; top: calc(var(--nav-h) + 1.5rem); display: grid; gap: 2rem; }
+  .otras h2 { font-family: var(--texto); font-weight: 800; font-size: 1.05rem; margin-bottom: 0.5rem; }
+  .otras ul { list-style: none; margin: 0; padding: 0; }
+  .otras a { display: block; padding: 0.55rem 0; border-bottom: 1px solid rgba(42, 29, 24, 0.15); text-decoration: none; font-weight: 600; }
+  .otras a:hover { color: var(--rojo); }
+  .otras a[aria-current='page'] { color: var(--burdeos); font-weight: 800; }
+  .siguiente { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 0 2rem; margin-top: 5rem; padding-top: 2rem; border-top: 2px solid var(--tinta); text-decoration: none; }
+  .siguiente small { grid-column: 1; font-weight: 700; }
+  .siguiente span { grid-column: 1; font-family: var(--display); font-weight: 850; font-stretch: 62%; text-transform: uppercase; font-size: clamp(3rem, 2rem + 5vw, 6.5rem); line-height: 0.9; transition: font-stretch 0.5s cubic-bezier(0.2, 0.7, 0.2, 1), color 0.3s; }
+  .siguiente:hover span { font-stretch: 100%; color: var(--rojo); }
+  .siguiente img { grid-column: 2; grid-row: 1 / span 2; width: clamp(90px, 16vw, 200px); aspect-ratio: 1; object-fit: cover; border-radius: 4px; }
+  @media (max-width: 860px) { .cat-grid { grid-template-columns: 1fr; } .lateral { position: static; } }
+</style>

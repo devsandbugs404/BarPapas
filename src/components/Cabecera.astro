@@ -1,0 +1,43 @@
+---
+interface Props {
+  titulo: string;
+  entradilla?: string;
+  foto?: string;
+  migas: { href?: string; label: string }[];
+}
+const { titulo, entradilla, foto, migas } = Astro.props;
+---
+<header class:list={['cab', { 'con-foto': foto }]}>
+  {foto && (
+    <div class="cab-foto" aria-hidden="true">
+      <img src={foto} alt="" decoding="async" fetchpriority="high" data-parallax="10" />
+    </div>
+  )}
+  <div class="wrap cab-in">
+    <nav aria-label="Estás en">
+      <ol class="migas">
+        {migas.map((m) => (
+          <li>{m.href ? <a href={m.href}>{m.label}</a> : <span aria-current="page">{m.label}</span>}</li>
+        ))}
+      </ol>
+    </nav>
+    <h1 class="rotulo">{titulo}</h1>
+    {entradilla && <p class="entradilla">{entradilla}</p>}
+    <slot />
+  </div>
+</header>
+
+<style>
+  .cab { position: relative; padding: calc(var(--nav-h) + clamp(3rem, 8vw, 6rem)) 0 clamp(3rem, 6vw, 5rem); background: var(--noche); overflow: hidden; }
+  .con-foto { min-height: 62svh; display: flex; align-items: flex-end; }
+  .cab-foto { position: absolute; inset: 0; }
+  .cab-foto img { position: absolute; inset: -12% 0; width: 100%; height: 124%; object-fit: cover; }
+  .cab-foto::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(27, 18, 16, 0.97) 5%, rgba(27, 18, 16, 0.55) 55%, rgba(27, 18, 16, 0.4)); }
+  .cab-in { position: relative; }
+  .migas { list-style: none; margin: 0 0 1.5rem; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; font-size: var(--t-s); color: var(--humo); }
+  .migas li + li::before { content: '/'; margin-right: 0.5rem; opacity: 0.5; }
+  .migas a { text-decoration: none; }
+  .migas a:hover { text-decoration: underline; }
+  .migas [aria-current] { color: var(--mostaza); font-weight: 600; }
+  h1 { color: var(--estraza); max-width: 14ch; margin-bottom: 1.25rem; }
+</style>
