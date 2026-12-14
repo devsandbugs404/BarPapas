@@ -10,13 +10,15 @@ import { img } from '../../data/images';
 import { site } from '../../data/site';
 ---
 <Base title="Carta" description="Carta completa de Bar Papas en Salamanca con precios: hamburguesas, sándwiches, bocadillos, raciones, papas, bebidas y postres.">
-  <Cabecera titulo="Carta" entradilla="Todo lo que cocinamos, con precios. También a domicilio." migas={[{ href: '/', label: 'Inicio' }, { label: 'Carta' }]}>
-    <nav class="saltos" aria-label="Secciones de la carta">
-      {carta.map((c) => <a href={`#${c.slug}`}>{c.nombre}</a>)}
-    </nav>
-  </Cabecera>
+  <Cabecera titulo="Carta" entradilla="Todo lo que cocinamos, con precios. También a domicilio." migas={[{ href: '/', label: 'Inicio' }, { label: 'Carta' }]} />
 
   <div class="carta papel" data-carta>
+    <!-- Barra de secciones: se queda fija arriba mientras lees la carta. -->
+    <nav class="saltos" aria-label="Secciones de la carta" data-saltos>
+      <div class="saltos-in">
+        {carta.map((c) => <a href={`#${c.slug}`} data-salto={c.slug}>{c.nombre}</a>)}
+      </div>
+    </nav>
     <div class="wrap carta-grid">
       <div class="fotos" aria-hidden="true">
         <div class="fotos-pin">
@@ -49,19 +51,37 @@ import { site } from '../../data/site';
 </Base>
 
 <style>
-  .saltos { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 2rem; }
-  .saltos a { padding: 0.55rem 1rem; border: 1px solid rgba(232, 217, 191, 0.3); border-radius: 999px; text-decoration: none; font-weight: 600; font-size: var(--t-s); }
-  .saltos a:hover { background: var(--estraza); color: var(--noche); }
+  .saltos {
+    position: sticky; top: var(--nav-h); z-index: 40;
+    background: rgba(27, 18, 16, 0.94); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    transition: top 0.4s cubic-bezier(0.3, 0.7, 0.2, 1);
+    margin-bottom: clamp(3rem, 6vw, 5rem);
+  }
+  :global(body:has(.nav.oculta)) .saltos { top: 0; }
+  .saltos-in {
+    display: flex; gap: 0.5rem; overflow-x: auto; scrollbar-width: none;
+    width: min(100% - 2 * var(--gutter), var(--max)); margin-inline: auto; padding: 0.7rem 0;
+    scroll-snap-type: x proximity;
+  }
+  .saltos-in::-webkit-scrollbar { display: none; }
+  .saltos a {
+    flex: none; display: inline-flex; align-items: center; min-height: 40px; padding: 0 1rem;
+    border: 1px solid rgba(232, 217, 191, 0.3); border-radius: 999px; scroll-snap-align: start;
+    text-decoration: none; font-weight: 600; font-size: var(--t-s); color: var(--estraza); white-space: nowrap;
+    transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+  }
+  .saltos a:hover { border-color: var(--estraza); }
+  .saltos a[aria-current='true'] { background: var(--rojo); border-color: var(--rojo); color: #fff; }
 
-  .carta { padding: clamp(4rem, 8vw, 7rem) 0; }
+  .carta { padding: 0 0 clamp(4rem, 8vw, 7rem); }
   .carta-grid { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: clamp(2rem, 6vw, 6rem); }
-  .fotos-pin { position: sticky; top: calc(var(--nav-h) + 2rem); aspect-ratio: 4 / 5; }
+  .fotos-pin { position: sticky; top: calc(var(--nav-h) + 5rem); aspect-ratio: 4 / 5; }
   .foto { position: absolute; inset: 0; margin: 0; border-radius: 4px; overflow: hidden; opacity: 0; transform: scale(1.04); transition: opacity 0.7s ease, transform 1.2s cubic-bezier(0.2, 0.7, 0.2, 1); box-shadow: 0 30px 60px -25px rgba(27, 18, 16, 0.5); }
   .foto.visible { opacity: 1; transform: none; }
   .foto img { width: 100%; height: 100%; object-fit: cover; }
   .foto figcaption { position: absolute; left: 1rem; bottom: 1rem; padding: 0.35rem 0.8rem; background: rgba(27, 18, 16, 0.8); color: var(--estraza); border-radius: 999px; font-weight: 700; font-size: var(--t-s); }
 
-  .seccion { padding-bottom: 4.5rem; margin-bottom: 4.5rem; border-bottom: 2px solid var(--tinta); scroll-margin-top: calc(var(--nav-h) + 1rem); }
+  .seccion { padding-bottom: 4.5rem; margin-bottom: 4.5rem; border-bottom: 2px solid var(--tinta); scroll-margin-top: calc(var(--nav-h) + 4.5rem); }
   .seccion .rotulo { color: var(--rojo); margin-bottom: 0.75rem; }
   .ent { font-size: var(--t-l); line-height: 1.4; max-width: 36ch; margin-bottom: 1.5rem; color: rgba(42, 29, 24, 0.8); }
   .ver { display: inline-block; margin-top: 1.5rem; font-weight: 700; text-underline-offset: 4px; }
@@ -78,12 +98,19 @@ import { site } from '../../data/site';
 <script>
   // La foto de la izquierda cambia según la sección que estés leyendo.
   const fotos = [...document.querySelectorAll<HTMLElement>('[data-foto]')];
+  const saltos = [...document.querySelectorAll<HTMLElement>('[data-salto]')];
+  const barra = document.querySelector<HTMLElement>('.saltos-in')!;
   const io = new IntersectionObserver(
     (entries) => {
       entries.forEach((e) => {
         if (!e.isIntersecting) return;
         const slug = (e.target as HTMLElement).dataset.seccion;
         fotos.forEach((f) => f.classList.toggle('visible', f.dataset.foto === slug));
+        saltos.forEach((a) => {
+          const on = a.dataset.salto === slug;
+          a.setAttribute('aria-current', String(on));
+          if (on) barra.scrollTo({ left: a.offsetLeft - 20, behavior: 'smooth' });
+        });
       });
     },
     { rootMargin: '-45% 0px -50% 0px' },

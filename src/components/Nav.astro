@@ -28,34 +28,43 @@ const activo = (href: string) =>
         <span><small>Pedidos a domicilio</small>{site.telefono}</span>
       </a>
       <a class="btn btn-rojo glovo" href={site.glovo} target="_blank" rel="noopener">Pide con Glovo</a>
+      <a class="llamar-movil" href={site.telefonoHref} aria-label={`Llamar al ${site.telefono}`}><Icon name="phone" /></a>
       <button class="abrir" type="button" aria-expanded="false" aria-controls="menu-movil" data-abrir>
-        <Icon name="menu" /><span class="sr-only">Abrir menú</span>
+        <span class="ico-menu"><Icon name="menu" /></span>
+        <span class="ico-cerrar"><Icon name="close" /></span>
+        <span class="sr-only" data-abrir-txt>Abrir menú</span>
       </button>
     </div>
   </div>
+</header>
 
-  <div class="movil" id="menu-movil" hidden data-movil>
+<!-- Fuera del <header>: si estuviera dentro, el desenfoque del header lo recortaría a 72 px. -->
+<div class="movil" id="menu-movil" data-movil hidden>
+  <nav aria-label="Menú">
     <ul>
       {nav.map((n) => (
         <li><a href={n.href} aria-current={activo(n.href) ? 'page' : undefined}>{n.label}</a></li>
       ))}
     </ul>
-    <div class="movil-acciones">
-      <a class="btn btn-rojo" href={site.glovo} target="_blank" rel="noopener"><Icon name="bag" />Pide con Glovo</a>
-      <a class="btn btn-linea" href={site.telefonoHref}><Icon name="phone" />Llamar al {site.telefono}</a>
-    </div>
+  </nav>
+  <div class="movil-acciones">
+    <a class="btn btn-rojo" href={site.glovo} target="_blank" rel="noopener"><Icon name="bag" />Pide con Glovo</a>
+    <a class="btn btn-linea" href={site.telefonoHref}><Icon name="phone" />Llamar al {site.telefono}</a>
   </div>
-</header>
+  <p class="movil-horario">{site.horario.texto} {site.horario.excepcion}</p>
+</div>
 
 <style>
   .nav {
     position: fixed; inset: 0 0 auto; z-index: 50;
     height: var(--nav-h);
     color: var(--estraza);
-    transition: background-color 0.35s, box-shadow 0.35s, transform 0.35s;
+    transition: background-color 0.35s, box-shadow 0.35s, transform 0.4s cubic-bezier(0.3, 0.7, 0.2, 1);
+    will-change: transform;
   }
-  .nav.solida, .nav.scrolled { background: rgba(27, 18, 16, 0.92); backdrop-filter: blur(10px); box-shadow: 0 1px 0 rgba(232, 217, 191, 0.08); }
-  .nav.oculta { transform: translateY(-100%); }
+  .nav.solida, .nav.scrolled { background: rgba(27, 18, 16, 0.92); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); box-shadow: 0 1px 0 rgba(232, 217, 191, 0.08); }
+  /* Se esconde entero, sombra incluida. */
+  .nav.oculta { transform: translateY(calc(-100% - 6px)); box-shadow: none; }
   .nav-in {
     height: 100%; width: min(100% - 2 * var(--gutter), 1400px); margin-inline: auto;
     display: flex; align-items: center; gap: 2rem;
@@ -73,51 +82,93 @@ const activo = (href: string) =>
   .tel small { display: block; font: 500 0.72rem/1.2 var(--texto); color: var(--humo); }
   .tel :global(svg) { width: 20px; height: 20px; color: var(--mostaza); }
   .glovo { min-height: 44px; font-size: 0.95rem; }
-  .abrir { display: none; background: none; border: 0; color: inherit; padding: 0.5rem; cursor: pointer; }
+
+  .abrir, .llamar-movil {
+    display: none; place-items: center; width: 46px; height: 46px; padding: 0;
+    background: none; border: 0; border-radius: 50%; color: inherit; cursor: pointer;
+  }
   .abrir :global(svg) { width: 28px; height: 28px; }
+  .llamar-movil { background: var(--rojo); color: #fff; }
+  .llamar-movil :global(svg) { width: 20px; height: 20px; }
+  .ico-cerrar, .abrir[aria-expanded='true'] .ico-menu { display: none; }
+  .abrir[aria-expanded='true'] .ico-cerrar { display: grid; }
+  .ico-menu, .ico-cerrar { place-items: center; }
+  .ico-menu { display: grid; }
 
   .movil {
-    position: fixed; inset: var(--nav-h) 0 0; background: var(--noche);
-    padding: 2rem var(--gutter); display: flex; flex-direction: column; gap: 2rem; overflow-y: auto;
+    position: fixed; inset: 0; z-index: 49;
+    padding: calc(var(--nav-h) + 1.5rem) var(--gutter) calc(2rem + env(safe-area-inset-bottom));
+    background: var(--noche); color: var(--estraza);
+    display: flex; flex-direction: column; gap: 2rem; overflow-y: auto; overscroll-behavior: contain;
+    animation: entra 0.35s cubic-bezier(0.3, 0.7, 0.2, 1);
   }
   .movil[hidden] { display: none; }
+  @keyframes entra { from { opacity: 0; transform: translateY(-12px); } }
   .movil ul { list-style: none; margin: 0; padding: 0; }
-  .movil li a { display: block; padding: 0.7rem 0; text-decoration: none; font-family: var(--display); font-weight: 850; font-stretch: 65%; font-size: 2.6rem; text-transform: uppercase; line-height: 1; border-bottom: 1px solid rgba(232, 217, 191, 0.12); }
+  .movil li a { display: block; padding: 0.8rem 0; text-decoration: none; font-family: var(--display); font-weight: 850; font-stretch: 65%; font-size: clamp(2.4rem, 11vw, 3.2rem); text-transform: uppercase; line-height: 1; border-bottom: 1px solid rgba(232, 217, 191, 0.12); }
   .movil li a[aria-current='page'] { color: var(--mostaza); }
   .movil-acciones { display: grid; gap: 0.75rem; }
   .movil-acciones .btn { justify-content: center; }
+  .movil-horario { margin: auto 0 0; font-size: var(--t-s); color: var(--humo); }
 
   @media (max-width: 1080px) { .tel span small { display: none; } }
   @media (max-width: 960px) {
     .enlaces, .tel, .glovo { display: none; }
-    .acciones { margin-left: auto; }
-    .abrir { display: block; }
+    .acciones { margin-left: auto; gap: 0.5rem; }
+    .abrir, .llamar-movil { display: grid; }
+    .marca-logo { width: 118px; }
   }
 </style>
 
 <script>
   const nav = document.querySelector<HTMLElement>('[data-nav]')!;
   const btn = nav.querySelector<HTMLButtonElement>('[data-abrir]')!;
-  const panel = nav.querySelector<HTMLElement>('[data-movil]')!;
-  btn.addEventListener('click', () => {
-    const open = btn.getAttribute('aria-expanded') === 'true';
-    btn.setAttribute('aria-expanded', String(!open));
-    panel.hidden = open;
-    nav.classList.toggle('scrolled', !open || window.scrollY > 40);
-    document.documentElement.style.overflow = open ? '' : 'hidden';
-  });
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && btn.getAttribute('aria-expanded') === 'true') btn.click();
-  });
-  let last = 0;
-  const onScroll = () => {
-    const y = window.scrollY;
-    nav.classList.toggle('scrolled', y > 40);
-    const menuAbierto = btn.getAttribute('aria-expanded') === 'true';
-    nav.classList.toggle('oculta', !menuAbierto && y > 500 && y > last + 4);
-    if (y < last - 4) nav.classList.remove('oculta');
-    last = y;
+  const txt = nav.querySelector<HTMLElement>('[data-abrir-txt]')!;
+  const panel = document.querySelector<HTMLElement>('[data-movil]')!;
+  const lenis = () => (window as unknown as { lenis?: { stop(): void; start(): void } }).lenis;
+  const abierto = () => btn.getAttribute('aria-expanded') === 'true';
+
+  const ponerMenu = (abrir: boolean) => {
+    btn.setAttribute('aria-expanded', String(abrir));
+    txt.textContent = abrir ? 'Cerrar menú' : 'Abrir menú';
+    panel.hidden = !abrir;
+    nav.classList.remove('oculta');
+    nav.classList.toggle('scrolled', abrir || window.scrollY > 40);
+    document.documentElement.style.overflow = abrir ? 'hidden' : '';
+    abrir ? lenis()?.stop() : lenis()?.start();
+    if (abrir) panel.querySelector<HTMLElement>('a')?.focus();
   };
-  window.addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
+  btn.addEventListener('click', () => ponerMenu(!abierto()));
+  panel.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => ponerMenu(false)));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && abierto()) { ponerMenu(false); btn.focus(); }
+  });
+  window.matchMedia('(min-width: 961px)').addEventListener('change', (m) => m.matches && abierto() && ponerMenu(false));
+
+  // Esconder al bajar y mostrar al subir. Se acumula el recorrido en cada sentido porque
+  // el scroll suave llega en pasos de pocos píxeles: comparar paso a paso no lo detectaba nunca.
+  let last = window.scrollY;
+  let acumulado = 0;
+  let pendiente = false;
+  const UMBRAL = 24;
+  const actualizar = () => {
+    pendiente = false;
+    const y = Math.max(0, window.scrollY);
+    const dy = y - last;
+    last = y;
+    if (abierto()) return;
+    nav.classList.toggle('scrolled', y > 40);
+    if (dy === 0) return;
+    if (Math.sign(dy) !== Math.sign(acumulado)) acumulado = 0;
+    acumulado += dy;
+    if (y < nav.offsetHeight * 2) nav.classList.remove('oculta');
+    else if (acumulado > UMBRAL) nav.classList.add('oculta');
+    else if (acumulado < -UMBRAL) nav.classList.remove('oculta');
+  };
+  window.addEventListener('scroll', () => {
+    if (!pendiente) { pendiente = true; requestAnimationFrame(actualizar); }
+  }, { passive: true });
+  // Si el teclado lleva el foco a la barra escondida, que vuelva a aparecer.
+  nav.addEventListener('focusin', () => nav.classList.remove('oculta'));
+  actualizar();
 </script>

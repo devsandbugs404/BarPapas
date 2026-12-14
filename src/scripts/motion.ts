@@ -17,6 +17,7 @@ export function initMotion() {
   if (!reduced) {
     // Scroll suave con algo de inercia: hace que los planos de cámara se sientan rodados, no saltados.
     const lenis = new Lenis({ lerp: 0.09, wheelMultiplier: 0.95 });
+    (window as unknown as { lenis: Lenis }).lenis = lenis;
     lenis.on('scroll', ScrollTrigger.update);
     gsap.ticker.add((t) => lenis.raf(t * 1000));
     gsap.ticker.lagSmoothing(0);
@@ -27,7 +28,8 @@ export function initMotion() {
         const el = document.querySelector(id);
         if (!el) return;
         e.preventDefault();
-        lenis.scrollTo(el as HTMLElement, { offset: -80 });
+        const barra = document.querySelector<HTMLElement>('[data-saltos]')?.offsetHeight ?? 0;
+        lenis.scrollTo(el as HTMLElement, { offset: -(barra + 24) });
       }),
     );
   }

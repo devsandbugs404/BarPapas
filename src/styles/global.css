@@ -39,6 +39,10 @@
 *,
 *::before,
 *::after { box-sizing: border-box; }
+/* Ningún hijo de grid o flex puede ensanchar la página en móvil. */
+* { min-width: 0; }
+html, body { overflow-x: clip; }
+input, textarea, select { max-width: 100%; }
 
 html { -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--nav-h) + 1rem); }
 html.lenis, html.lenis body { height: auto; }
