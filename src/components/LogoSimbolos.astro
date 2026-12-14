@@ -1,0 +1,26 @@
+---
+// Logotipo e isotipo de Bar Papas vectorizados a partir de su carta impresa.
+// Se definen una vez por página y se pintan con <Logo /> e <Isotipo />.
+// Colores por variables CSS: --lf (fondo de la píldora), --lt (tinta), --lr (rojo de las papas)
+// y opacidades --lo-t / --lo-r para el encendido tipo neón.
+import logo from '../data/logo.json';
+import iso from '../data/isotipo.json';
+---
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="bp-logo" viewBox={logo.vb}>
+      <rect x="23.5" y="53" width="826" height="230.5" rx="115.25" style="fill: var(--lf, #fff)" />
+      <rect x="356" y="18" width="164" height="44" rx="10" style="fill: var(--lf-bar, var(--lf, #fff))" />
+      <path d={logo.negro} style="fill: var(--lt, #231f20); fill-opacity: var(--lo-t, 1)" />
+      <path d={logo.rojo} style="fill: var(--lr, #e41b22); fill-opacity: var(--lo-r, 1)" />
+      <g style="fill: var(--lo, #fff); stroke: var(--lt, #231f20); stroke-width: 2.5; opacity: var(--lo-r, 1)">
+        {logo.ojos.map(([x, y]) => <circle cx={x} cy={y} r="7.5" />)}
+      </g>
+    </symbol>
+    <symbol id="bp-iso" viewBox={iso.vb}>
+      <path d={iso.disco} style="fill: var(--lt, #231f20)" />
+      <path d={iso.p} style="fill: var(--lr, #e41b22); stroke: #fff; stroke-width: 5; paint-order: stroke" />
+      <circle cx="206" cy="163" r="9" style="fill: #fff; stroke: var(--lt, #231f20); stroke-width: 3" />
+    </symbol>
+  </defs>
+</svg>

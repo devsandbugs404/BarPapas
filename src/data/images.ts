@@ -22,4 +22,4 @@ export const img = Object.fromEntries(
   Object.entries(files).map(([k, v]) => [k, BASE + v]),
 ) as Record<keyof typeof files, string>;
 
-export const logo = LOCAL ? `${LOCAL}logo.png` : 'https://www.barpapas.es/skins/BaseM/img/logo.png';
+

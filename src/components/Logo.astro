@@ -1,0 +1,21 @@
+---
+import logo from '../data/logo.json';
+interface Props {
+  /** color: el logo tal cual (píldora blanca). noche: sin fondo, tinta clara, para fondos oscuros. */
+  tono?: 'color' | 'noche';
+  class?: string;
+  titulo?: string;
+  [k: string]: unknown;
+}
+const { tono = 'color', class: cls, titulo = 'Bar Papas', ...rest } = Astro.props;
+const [, , w, h] = logo.vb.split(' ').map(Number);
+---
+<svg class:list={['logo', `logo-${tono}`, cls]} viewBox={`0 0 ${w} ${h}`} role="img" aria-label={titulo} {...rest}>
+  <use href="#bp-logo" width={w} height={h} />
+</svg>
+
+<style>
+  .logo { display: block; height: auto; overflow: visible; }
+  .logo-color { --lf: #fff; --lt: #231f20; --lo: #fff; }
+  .logo-noche { --lf: transparent; --lf-bar: transparent; --lt: var(--estraza); --lo: var(--estraza); }
+</style>

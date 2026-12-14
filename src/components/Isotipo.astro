@@ -1,0 +1,13 @@
+---
+import iso from '../data/isotipo.json';
+interface Props { class?: string; titulo?: string }
+const { class: cls, titulo } = Astro.props;
+const [, , w, h] = iso.vb.split(' ').map(Number);
+---
+<svg class:list={['iso', cls]} viewBox={`0 0 ${w} ${h}`} role={titulo ? 'img' : undefined} aria-label={titulo} aria-hidden={titulo ? undefined : 'true'}>
+  <use href="#bp-iso" width={w} height={h} />
+</svg>
+
+<style>
+  .iso { display: block; width: 1em; height: 1em; flex: none; }
+</style>

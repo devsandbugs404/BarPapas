@@ -1,5 +1,6 @@
 ---
 import Icon from './Icon.astro';
+import Isotipo from './Isotipo.astro';
 import { site } from '../data/site';
 interface Props { titulo?: 'h1' | 'h2' }
 const { titulo = 'h2' } = Astro.props;
@@ -12,8 +13,11 @@ const r = site.reparto;
       <H id="rep-titulo" class="rotulo" data-rotulo>{r.titular}</H>
       <div class="rep-acciones">
         <a class="llamar" href={site.telefonoHref}>
-          <small>Pide por teléfono</small>
-          <span>{site.telefono}</span>
+          <Isotipo class="sello" />
+          <span class="llamar-txt">
+            <small>{site.direccionCorta}. Pide por teléfono</small>
+            <span>{site.telefono}</span>
+          </span>
         </a>
         <div class="botones">
           <a class="btn btn-oscuro" href={site.glovo} target="_blank" rel="noopener"><Icon name="bag" />Pide con Glovo</a>
@@ -50,10 +54,12 @@ const r = site.reparto;
   .rep > .wrap { position: relative; }
   .rep-cab { display: grid; grid-template-columns: 1.1fr 1fr; gap: 2rem 4rem; align-items: end; margin-bottom: 4rem; }
   .rep-cab .rotulo { max-width: 10ch; }
-  .llamar { display: block; text-decoration: none; margin-bottom: 1.5rem; }
+  .llamar { display: flex; align-items: center; gap: clamp(0.75rem, 2vw, 1.5rem); text-decoration: none; margin-bottom: 1.5rem; }
+  .llamar :global(.sello) { width: clamp(64px, 8vw, 104px); height: auto; transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1); }
+  .llamar:hover :global(.sello) { transform: rotate(-12deg); }
   .llamar small { display: block; font-weight: 700; font-size: var(--t-m); }
-  .llamar span { font-family: var(--display); font-weight: 900; font-stretch: 72%; font-size: clamp(3rem, 2rem + 4vw, 5.5rem); line-height: 0.95; letter-spacing: -0.01em; }
-  .llamar:hover span { color: var(--burdeos); }
+  .llamar-txt > span { font-family: var(--display); font-weight: 900; font-stretch: 72%; font-size: clamp(3rem, 2rem + 4vw, 5.5rem); line-height: 0.95; letter-spacing: -0.01em; }
+  .llamar:hover .llamar-txt > span { color: var(--burdeos); }
   .botones { display: flex; gap: 0.75rem; flex-wrap: wrap; }
   .btn-borde { border-color: var(--noche); color: var(--noche); }
   .btn-borde:hover { background: var(--noche); color: var(--mostaza); }

@@ -1,12 +1,12 @@
 ---
 import { site, nav, legalLinks } from '../data/site';
 import { carta } from '../data/carta';
-import { logo } from '../data/images';
+import Logo from './Logo.astro';
 ---
 <footer class="pie">
   <div class="wrap pie-grid">
     <div class="pie-marca">
-      <img src={logo} alt="Logotipo de Bar Papas" width="272" height="93" loading="lazy" decoding="async" />
+      <Logo tono="color" class="pie-logo" titulo="Bar Papas" />
       <p>{site.direccion}<br />{site.cp} {site.ciudad}</p>
       <p><a href={site.telefonoHref}>{site.telefono}</a><br /><a href={`mailto:${site.email}`}>{site.email}</a></p>
     </div>
@@ -36,7 +36,7 @@ import { logo } from '../data/images';
 <style>
   .pie { background: var(--noche-2); padding: 5rem 0 2rem; font-size: 0.95rem; color: var(--humo); }
   .pie-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 2.5rem; }
-  .pie img { width: 180px; height: auto; background: #fff; border-radius: 10px; padding: 0.6rem 0.8rem; margin-bottom: 1.5rem; }
+  .pie-logo { width: 220px; margin-bottom: 1.75rem; }
   .pie h2 { font-family: var(--texto); font-weight: 700; font-size: 1rem; color: var(--estraza); margin-bottom: 1rem; }
   .pie ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.45rem; }
   .pie a { text-decoration: none; }

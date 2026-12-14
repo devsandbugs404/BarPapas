@@ -22,6 +22,16 @@ echo "PUBLIC_IMG_BASE=/img/" > .env  # la web pasa a usar las locales
 
 Para cambiar una foto basta con sustituir el archivo o editar `src/data/images.ts`. La del bocadillo (342 × 467 px) y la hamburguesa (940 × 640 px) son pequeñas: con fotos nuevas en horizontal de 2000 px o más, todo gana mucho.
 
+## Logo
+
+El logo de la web antigua era un PNG de 272 px. Lo he redibujado en vectorial a partir de la versión más grande que tienen (la de la carta a domicilio), así que se ve nítido a cualquier tamaño:
+
+- `public/logo-bar-papas.svg`: el logo completo, listo para usar fuera de la web.
+- `public/favicon.svg`: el isotipo (la «P» roja en el círculo negro).
+- En la web se pinta con `<Logo tono="color" />` (píldora blanca, como el original) o `<Logo tono="noche" />` (para fondos oscuros). La portada lo usa como letrero de neón, igual que el de la fachada.
+
+Si tienen el logo original en vectorial (AI, EPS o PDF del diseñador), conviene sustituir los trazados de `src/data/logo.json`.
+
 ## Dónde se edita cada cosa
 
 | Qué | Archivo |

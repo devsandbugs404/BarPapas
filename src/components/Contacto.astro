@@ -1,5 +1,6 @@
 ---
 import Icon from './Icon.astro';
+import Isotipo from './Isotipo.astro';
 import { site, legalLinks } from '../data/site';
 interface Props { titulo?: 'h1' | 'h2' }
 const { titulo = 'h2' } = Astro.props;
@@ -11,7 +12,7 @@ const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT ?? '';
     <div class="con-texto">
       <H id="con-titulo" class="rotulo" data-rotulo>Escríbenos</H>
       <p class="entradilla">¿Una duda, un encargo para un grupo o una sugerencia? Te contestamos por correo o por teléfono.</p>
-      <a class="tel-grande" href={site.telefonoHref}><Icon name="phone" />{site.telefono}</a>
+      <a class="tel-grande" href={site.telefonoHref}><Isotipo />{site.telefono}</a>
     </div>
 
     <form class="form" data-form data-endpoint={endpoint} data-email={site.email} novalidate>
@@ -56,10 +57,10 @@ const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT ?? '';
 <style>
   .con { padding: clamp(5rem, 10vw, 8rem) 0; }
   .con-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: clamp(2rem, 6vw, 6rem); }
-  .con-texto .rotulo { color: var(--burdeos); margin-bottom: 1.5rem; }
+  .con-texto .rotulo { color: var(--rojo); margin-bottom: 1.5rem; }
   .con-texto .entradilla { color: rgba(42, 29, 24, 0.8); }
   .tel-grande { display: inline-flex; align-items: center; gap: 0.75rem; margin-top: 1rem; text-decoration: none; font-family: var(--display); font-weight: 900; font-stretch: 75%; font-size: clamp(2.2rem, 1.5rem + 2.5vw, 3.4rem); color: var(--rojo); }
-  .tel-grande :global(svg) { width: 0.7em; height: 0.7em; }
+  .tel-grande :global(svg) { width: 1.15em; height: 1.15em; }
   .campos { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 1.25rem; }
   .campos label { display: grid; gap: 0.35rem; font-weight: 700; font-size: var(--t-s); }
   .ancho { grid-column: 1 / -1; }

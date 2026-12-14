@@ -8,8 +8,9 @@
   --noche-2: #241815;
   --burdeos: #5c1820;
   --burdeos-2: #44121a;
-  --rojo: #d7261e;
-  --rojo-hover: #b81d16;
+  --rojo: #e41b22; /* rojo de las papas del logo */
+  --rojo-hover: #c0141a;
+  --tinta-logo: #231f20;
   --mostaza: #e2a23b;
   --estraza: #e8d9bf;
   --estraza-2: #d9c6a5;
@@ -146,7 +147,7 @@ h1, h2, h3, h4 { margin: 0; font-family: var(--display); font-weight: 800; line-
 .precios .variantes span { white-space: nowrap; }
 .precios .variantes small { font-size: 0.85rem; opacity: 0.7; margin-right: 0.35rem; font-family: var(--texto); font-weight: 600; }
 
-.nota-carta { margin: 1rem 0 0; font-weight: 700; color: var(--burdeos); }
+.nota-carta { margin: 1rem 0 0; font-weight: 700; color: var(--rojo-hover); }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }

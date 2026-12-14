@@ -1,5 +1,6 @@
 ---
 import Icon from './Icon.astro';
+import Logo from './Logo.astro';
 import { nav, site } from '../data/site';
 interface Props { solida?: boolean }
 const { solida = false } = Astro.props;
@@ -10,7 +11,7 @@ const activo = (href: string) =>
 <header class:list={['nav', { solida }]} data-nav>
   <div class="nav-in">
     <a class="marca" href="/" aria-label="Bar Papas, inicio">
-      <span class="marca-bar">Bar</span><span class="marca-papas">Papas</span>
+      <Logo tono="noche" class="marca-logo" titulo="Bar Papas" />
     </a>
 
     <nav class="enlaces" aria-label="Principal">
@@ -59,9 +60,9 @@ const activo = (href: string) =>
     height: 100%; width: min(100% - 2 * var(--gutter), 1400px); margin-inline: auto;
     display: flex; align-items: center; gap: 2rem;
   }
-  .marca { display: flex; align-items: baseline; gap: 0.35rem; text-decoration: none; line-height: 1; }
-  .marca-bar { font: 600 0.85rem/1 var(--texto); color: var(--mostaza); }
-  .marca-papas { font-family: var(--display); font-weight: 900; font-stretch: 70%; font-size: 2rem; letter-spacing: -0.01em; color: var(--rojo); }
+  .marca { display: block; text-decoration: none; flex: none; }
+  .marca-logo { width: 138px; transition: transform 0.3s; }
+  .marca:hover .marca-logo { transform: rotate(-2deg) scale(1.03); }
   .enlaces { margin-inline: auto; }
   .enlaces ul { display: flex; gap: 0.25rem; list-style: none; margin: 0; padding: 0; }
   .enlaces a { display: block; padding: 0.6rem 0.9rem; text-decoration: none; font-weight: 600; font-size: 0.95rem; border-radius: 999px; transition: background-color 0.2s; }
